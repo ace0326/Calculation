@@ -27,7 +27,7 @@ button:hover{background:#e5eee9}
 button:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid #62c4a7;outline-offset:2px}
 #reset,.remove{color:var(--muted);font-weight:500;font-size:14px}
-#reset{padding-right:8px}
+#reset{padding-right:8px;order:1}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#def3e7;border-radius:22px;padding:35px 40px;margin:30px 0 26px}
 h1{font-size:36px;line-height:1.35;letter-spacing:1px;margin:0 0 9px}
 p{margin:0;color:#49665b}
@@ -107,23 +107,32 @@ article{padding-inline:11px}.fields{gap:6px}.field{padding:0 5px;gap:2px}
 @media(max-height:500px){#summary{position:static}#summary .mini{display:none}#summary span{width:100%}}
 input[type=number]{appearance:textfield;-moz-appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.scan{color:var(--green);background:#e8f6ee;font-size:14px;min-height:44px;padding:8px;gap:4px;margin-left:6px}
-.scan .icon{width:20px;height:20px}
-@media(max-width:450px){.scan span{display:none}.scan{width:44px;flex:none}.name .icon{display:none}.name input{max-width:calc(100% - 37px)}}
-dialog{color:var(--ink);border:none;border-radius:20px;padding:20px;width:min(94%,440px);max-height:90dvh;overscroll-behavior:contain}
-dialog::backdrop{background:#102a22a6}
+.name input:not(:focus){width:clamp(6em,calc(var(--chars,3) * 1em + 2em),100%)}
+.tools{display:flex;gap:6px;align-items:center}
+#undo{color:var(--green);margin-left:auto}
+.tools button,.record,#history{color:var(--green);font-size:14px;min-height:42px;padding:6px 9px}
+.offers{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.offers select{color:var(--green);background:#eef6f1;border-radius:9px;padding:0 6px;height:40px;font-weight:600}
+.fields{margin-bottom:9px}
+.cost{margin-top:9px}
+.deal{color:var(--green);font-size:14px;margin-top:7px}
+.deal:empty,.trend:empty{display:none}
+.limits{display:flex;gap:10px;margin-top:9px}
+.limits[hidden]{display:none}
+.trend{font-size:14px;color:#435d52;margin-top:8px;background:#f3f6f3;padding:8px;border-radius:8px}
+.trend.lower{color:var(--green);background:#e9f8ee}
+.trend.higher{color:#984512;background:#fff3df}
+dialog{width:min(440px,94%);max-height:85dvh;border:0;border-radius:18px;color:var(--ink);padding:18px;overscroll-behavior:contain}
+dialog::backdrop{background:#112f2666}
 dialog h2{font-size:19px;margin:0}
-dialog p{font-size:14px;margin:10px 0}
-dialog button{min-height:44px}
-dialog .fields{grid-template-columns:1fr 1.2fr;margin:14px 0}
-.sources{display:flex;gap:8px}
-.sources button{flex:1;color:var(--green);background:#e8f6ee}
-#photo{display:block;max-height:25dvh;max-width:100%;margin:0 auto 12px;border-radius:10px}
-#photo[hidden]{display:none}
-#choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-#choices button{border:1px solid var(--line);color:var(--green);padding:6px 10px}
-#apply{width:100%;color:white;background:var(--green)}
-#apply:disabled,.sources button:disabled{opacity:.52}
+dialog p,#notice{font-size:14px;margin:10px 0}
+dialog button{min-height:44px;font-size:14px;color:var(--green)}
+#savePurchase{width:100%;background:var(--green);color:white;margin-top:16px}
+#log section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;overflow-wrap:anywhere}
+#log small{color:var(--muted)}
+#log .removeEntry{color:#96412d}
+#notice{color:#96412d}
+@media(max-width:370px){.tools{gap:0}.list-title{font-size:15px}.tools button{padding-inline:7px}}
 </style>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
@@ -156,49 +165,92 @@ dialog .fields{grid-template-columns:1fr 1.2fr;margin:14px 0}
 </g></svg></section>
 <div class="row">
 <span class="list-title">比價清單</span>
-<button id="add"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>新增商品</button></div>
+<div class="tools"><button id="history">歷史價格</button>
+<button id="add"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>新增商品</button></div></div>
+<p role="alert" id="notice" hidden></p>
 <section id="items"></section>
 <div id="summary" role="status"><svg class="icon"><use href="#check"/></svg><span><strong></strong><span></span></span><svg class="mini" viewBox="0 0 310 155" aria-hidden="true"><use href="#groceries"/></svg></div>
-<footer>多件裝請填整組總價，淨含量填單件的份量。</footer>
+<footer>清單自動儲存在此裝置。點「記錄價格」才會加入歷史。</footer>
 </main>
-<dialog id="scanner" aria-labelledby="scanTitle">
- <div class="row"><h2 id="scanTitle"></h2><button id="closeScan">取消</button></div>
- <p>請靠近拍攝單一價籤，讓價格和淨含量清楚入鏡。照片只在本機處理。</p>
- <canvas id="photo" hidden></canvas>
- <div class="sources"><button id="take">拍照</button><button id="pick">從相簿選取</button></div>
- <input type="file" hidden id="camera" accept="image/*" capture="environment">
- <input type="file" hidden id="album" accept="image/*">
- <p id="progress" role="status"></p>
- <form id="review" hidden>
-  <div id="choices"></div>
-  <div class="fields">
-   <label>總價（元）<span class="field">¥<input id="scanPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="請填寫"></span></label>
-   <div><label for="scanSize">單件淨含量</label><div class="field"><input id="scanSize" type="number" inputmode="decimal" min="0" step="any" placeholder="請填寫"><select id="scanUnit" aria-label="淨含量單位"><option>g</option><option>kg</option><option>ml</option><option>L</option></select></div></div>
-  </div>
-  <button id="apply">確認填入</button>
+<datalist id="names"></datalist>
+<dialog id="book">
+ <div class="row"><h2>歷史價格</h2><button onclick="this.closest('dialog').close()">關閉</button></div>
+ <p>依商品名稱和單位類型比較。清空清單會保留歷史。</p>
+ <div id="log"></div>
+</dialog>
+<dialog id="purchase">
+ <form id="purchaseForm">
+  <div class="row"><h2>記錄價格</h2><button type="button" onclick="this.closest('dialog').close()">取消</button></div>
+  <p id="receipt"></p>
+  <label>商品名稱<span class="field"><input id="product" list="names" required maxlength="24" placeholder="例如：原味燕麥片"></span></label>
+  <p id="comparison"></p>
+  <button id="savePurchase">儲存到歷史</button>
  </form>
 </dialog>
-<script src="./scan.js"></script>
 <script>
 const $=s=>document.querySelector(s), items=$('#items')
 const units={g:{base:'g',factor:1},kg:{base:'g',factor:1000},ml:{base:'ml',factor:1},L:{base:'ml',factor:1000}}
-const blank=()=>({name:'',price:'',size:'',count:'1',unit:'g'})
-let rows=[{...blank(),price:'12.9',size:'325'},{...blank(),price:'18.5',size:'500'}]
+const blank=()=>({name:'',price:'',size:'',count:'1',unit:'g',promo:'none',threshold:'',discount:''})
+const storageKey='calculation.v1'
+let rows=[blank(),blank()], purchases=[]
+function warn(message){
+ $('#notice').hidden=false
+ $('#notice').textContent=message
+}
+try {
+ const data=JSON.parse(localStorage.getItem(storageKey))
+ if(data && Array.isArray(data.rows) && data.rows.length>=2 && Array.isArray(data.purchases)){
+  rows=data.rows
+  purchases=data.purchases
+ }
+} catch {warn('無法讀取本機紀錄，請確認瀏覽器允許儲存資料。')}
+function persist(){
+ try{
+  localStorage.setItem(storageKey,JSON.stringify({rows,purchases}))
+  $('#notice').hidden=true
+  return true
+ }catch{warn('無法儲存，請檢查瀏覽器設定或可用空間。');return false}
+}
 function letter(i){return (i>=26?letter(Math.floor(i/26)-1):'')+String.fromCharCode(65+i%26)}
 function number(v){
  const s=v.trim().replace('。','.')
  return /^(?:\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN
 }
-function rate(r){
- const p=number(r.price),s=number(r.size),n=number(r.count)
- const v=p/(s*n*units[r.unit].factor)
- return p>0&&s>0&&Number.isSafeInteger(n)&&n>0&&isFinite(v)&&v>0?v:null
+function perItem(r){return r.promo==='half'||r.promo==='gift'}
+function quote(r){
+ const p=number(r.price),n=number(r.count)
+ if(!Number.isSafeInteger(n)||n<1)return {error:'件數請填正整數'}
+ if(!(p>0)||!Number.isFinite(p))return {error:'請填寫有效價格'}
+ const before=perItem(r)?p*n:p
+ let off=0
+ if(r.promo==='half')off=Math.floor(n/2)*p/2
+ if(r.promo==='gift')off=Math.floor(n/3)*p
+ if(r.promo==='minus'){
+  const min=number(r.threshold),cut=number(r.discount)
+  if(!(min>cut && cut>0 && Number.isFinite(min)))return {error:'滿額須高於折抵金額，兩者都須大於 0'}
+  if(p>=min)off=cut
+ }
+ const total=Math.round((before-off)*100+1e-8)/100
+ if(!Number.isFinite(total)||total<=0)return {error:'請確認價格'}
+ const value=total/(number(r.size)*n*units[r.unit].factor)
+ return {total,off,value:value>0&&Number.isFinite(value)?value:null}
 }
 function fmt(v,d){
  return v<10**(-d)?Number(v.toPrecision(4)).toString():v.toFixed(d)
 }
+function productKey(name){return name.normalize('NFKC').trim().toLowerCase()}
+function prior(name,base,entries=purchases){
+ return entries.find(x=>x.base===base && productKey(x.name)===productKey(name))
+}
+function change(value,last){
+ if(!last||!value)return ''
+ const delta=(value/last.value-1)*100
+ const percent=Math.abs(delta)<0.1?'不到 0.1':Math.abs(delta).toFixed(1)
+ return Math.abs(delta)<1e-9?'與上次單價相同':'比上次'+(delta<0?'便宜':'貴')+percent+'%'
+}
 function calculate(){
- const values=rows.map(rate)
+ const quotes=rows.map(quote)
+ const values=quotes.map(q=>q.value||null)
  const results=[]
  const tags=rows.map(()=>'')
  for(const base of ['g','ml']){
@@ -225,7 +277,15 @@ function calculate(){
   card.querySelectorAll('.tag').forEach(tag=>tag.textContent=tags[i])
   card.querySelector('small').textContent='/ '+u
   card.querySelector('b').textContent=v?'¥'+fmt(v,4):'—'
-  card.querySelector('.extra').textContent=v?'每 100 '+u+' 約 ¥'+fmt(v*100,2):(!Number.isSafeInteger(number(r.count))||number(r.count)<1?'件數請填正整數':r.price&&r.size?'價格和淨含量須大於 0':'輸入價格和淨含量即可試算')
+  const q=quotes[i]
+  card.querySelector('.extra').textContent=v?'每 100 '+u+' 約 ¥'+fmt(v*100,2):(!r.price?'請輸入價格和淨含量':q.error||'請填寫單件淨含量')
+  card.querySelector('.priceLabel').textContent=perItem(r)?'單件原價':r.promo==='minus'?'原總價':'總價（元）'
+  card.querySelector('.limits').hidden=r.promo!=='minus'
+  const hint=r.promo==='gift'?'每 3 件付 2 件，件數含贈品':r.promo==='half'?'每 2 件中有 1 件半價':'滿額折抵一次'
+  card.querySelector('.deal').textContent=r.promo==='none'?'':hint+(q.total?' · 實付 ¥'+q.total.toFixed(2)+(q.off?'':'（未達門檻）'):'')
+  const last=prior(r.name,u),trend=card.querySelector('.trend')
+  trend.textContent=last&&v?change(v,last)+' · 上次每 100 '+u+' ¥'+fmt(last.value*100,2):''
+  trend.className='trend '+(last&&v&&v!==last.value?(v<last.value?'lower':'higher'):'')
  })
  const title=$('#summary strong'), detail=$('#summary span span')
  if(results.length===2){
@@ -235,53 +295,160 @@ function calculate(){
   title.textContent=results[0]?.title||'哪款更划算？'
   detail.textContent=results[0]?.detail||'填好兩款商品即可比價'
  }
+ persist()
 }
 let previous
 function remember(){
  previous=rows.slice()
  $('#undo').hidden=false
- $('#reset').hidden=true
 }
 function discardUndo(){
  previous=null
  $('#undo').hidden=true
- $('#reset').hidden=false
 }
 $('#undo').onclick=()=>{rows=previous;discardUndo();render()}
+function refreshNames(){
+ $('#names').replaceChildren(...Array.from(new Set(purchases.map(x=>x.name)),name=>new Option(name,name)))
+}
+function record(i,card){
+ const r=rows[i],q=quote(r),base=units[r.unit].base
+ if(!q.value){
+  const field=+r.count<1||!Number.isInteger(+r.count)?'count':!(+r.price>0)?'price':q.error&&r.promo==='minus'?'threshold':'size'
+  card.querySelector('[name='+field+']').focus()
+  return
+ }
+ const product=$('#product')
+ product.value=r.name
+ $('#receipt').textContent='實付 ¥'+q.total.toFixed(2)+' · '+r.size+' '+r.unit+' × '+r.count+' 件 · 每 100 '+base+' ¥'+fmt(q.value*100,2)
+ product.oninput=()=>{
+  $('#savePurchase').disabled=!product.value.trim()
+  $('#comparison').textContent=change(q.value,prior(product.value,base))||'使用相同名稱，下次就能比較單價。'
+ }
+ product.oninput()
+ $('#purchaseForm').onsubmit=e=>{
+  e.preventDefault()
+  const name=product.value.trim()
+  if(!name)return
+  const old=r.name
+  r.name=name
+  purchases.unshift({name,base,size:r.size,unit:r.unit,count:r.count,total:q.total,value:q.value,time:Date.now()})
+  if(!persist()){
+   purchases.shift()
+   r.name=old
+   $('#comparison').textContent='儲存失敗，請確認裝置有可用空間。'
+   return
+  }
+  $('#purchase').close()
+  discardUndo()
+  render()
+ }
+ $('#purchase').showModal()
+ product.focus()
+}
+function showLog(){
+ const log=$('#log')
+ log.replaceChildren()
+ if(!purchases.length)log.textContent='還沒有紀錄。填好商品資料後，點「記錄價格」即可新增。'
+ const older=new Map()
+ const changes=[]
+ for(let i=purchases.length-1;i>=0;i--){
+  const x=purchases[i],key=x.base+':'+productKey(x.name)
+  changes[i]=change(x.value,older.get(key))
+  older.set(key,x)
+ }
+ purchases.forEach((x,i)=>{
+  const section=document.createElement('section')
+  section.innerHTML='<div class="row"><strong></strong><small></small></div><p></p><div class="trend"></div><div class="row"><button class="removeEntry">刪除</button><button class="reuse">再次比價</button></div>'
+  section.querySelector('strong').textContent=x.name
+  section.querySelector('small').textContent=new Date(x.time).toLocaleDateString('zh-Hant')
+  section.querySelector('p').textContent='¥'+x.total.toFixed(2)+' · '+x.size+' '+x.unit+' × '+x.count+' 件 · 每 100 '+x.base+' ¥'+fmt(x.value*100,2)
+  section.querySelector('.trend').textContent=changes[i]
+  section.querySelector('.removeEntry').onclick=()=>{
+   if(!confirm('刪除這筆價格紀錄？'))return
+   purchases.splice(i,1)
+   showLog()
+   refreshNames()
+   calculate()
+  }
+  section.querySelector('.reuse').onclick=()=>{
+   let index=rows.findIndex(r=>!r.name&&!r.price&&!r.size&&r.promo==='none'&&r.count==='1')
+   if(index<0)index=rows.length
+   rows[index]={...blank(),name:x.name,size:x.size,unit:x.unit,count:x.count}
+   $('#book').close()
+   discardUndo()
+   render()
+   items.children[index].querySelector('[name=price]').focus()
+  }
+  log.append(section)
+ })
+}
+$('#history').onclick=()=>{showLog();$('#book').showModal()}
 function render(){
+ refreshNames()
  items.replaceChildren()
  rows.forEach((r,i)=>{
  const card=document.createElement('article'),id=letter(i)
- card.innerHTML=`<div class="row"><label class="name"><span class="letter">${id}</span><input name="name" aria-label="商品 ${id} 名稱" placeholder="商品 ${id}" maxlength="24"><svg class="icon"><use href="#pencil"/></svg></label>
- <span class="tag mobile-tag"></span>
- <button class="scan" aria-label="拍照辨識商品 ${id}" title="拍照辨識"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg><span>拍照辨識</span></button>
- <button class="remove" aria-label="刪除商品 ${id}"><svg class="icon"><use href="#trash"/></svg></button></div>
+ card.innerHTML=`<div class="row"><label class="name"><span class="letter">${id}</span><input name="name" list="names" aria-label="商品 ${id} 名稱" placeholder="商品 ${id}" maxlength="24"><svg class="icon"><use href="#pencil"/></svg></label>
+ <span class="tag mobile-tag"></span><button class="remove" aria-label="刪除商品 ${id}"><svg class="icon"><use href="#trash"/></svg></button></div>
  <div class="fields">
- <label>總價（元）<span class="field">¥<input type="number" min="0" step="any" inputmode="decimal" autocomplete="off" enterkeyhint="next" name="price" placeholder="0.00"></span></label>
+ <label><span class="priceLabel">總價（元）</span><span class="field">¥<input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" name="price" placeholder="0.00"></span></label>
  <div><label for="size${id}">單件淨含量</label><div class="field"><input id="size${id}" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" enterkeyhint="next" name="size" placeholder="0"><select name="unit" aria-label="商品 ${id} 單位">${Object.keys(units).map(u=>"<option>"+u+"</option>").join("")}</select></div></div>
  <label>件數<span class="field"><input name="count" type="number" min="1" step="1" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="1">件</span></label></div>
+ <div class="offers"><select name="promo" aria-label="商品 ${id} 促銷"><option value="none">無促銷</option><option value="half">第二件半價</option><option value="gift">買二送一</option><option value="minus">滿額折抵</option></select>
+ <button class="record">記錄價格</button></div>
+ <div class="limits" hidden><label>滿額（元）<span class="field"><input name="threshold" type="number" inputmode="decimal" placeholder="100"></span></label><label>折抵（元）<span class="field"><input name="discount" type="number" inputmode="decimal" placeholder="10"></span></label></div>
+ <div class="deal"></div>
  <div class="cost"><div class="row">折算單價<span class="tag"></span></div>
- <div class="rate"><b></b> <small></small></div><div class="extra"></div></div>`
+ <div class="rate"><b></b> <small></small></div><div class="extra"></div></div><div class="trend"></div>`
+ const sizeField=card.querySelector('[name=size]')
+ let timer
  card.querySelectorAll('input,select').forEach(el=>{
  el.value=r[el.name]
  if(el.name==="name")el.style.setProperty("--chars",el.value.length+1)
- el.oninput=()=>{discardUndo();r[el.name]=el.value;if(el.name==="name")el.style.setProperty("--chars",el.value.length+1);calculate()}
+ el.oninput=e=>{
+  discardUndo()
+  if(el.name==='price'){
+   clearTimeout(timer)
+   if(/[,。]/.test(el.value))el.value=el.value.replace(/[,。]/g,'.')
+   if(document.activeElement===el && number(el.value)>0 && !el.value.endsWith('.') &&
+      el.selectionStart===el.value.length && !e.inputType?.startsWith('delete')){
+    if(/\.\d{2}$/.test(el.value))sizeField.focus()
+    else timer=setTimeout(()=>{if(document.activeElement===el)sizeField.focus()},1500)
+   }
+  }
+  if(el.name==='count')r.autoCount=false
+  if(el.name==='promo' && (r.count==='1'||r.autoCount)){
+   r.count=({half:'2',gift:'3'})[el.value]||'1'
+   r.autoCount=true
+   card.querySelector('[name=count]').value=r.count
+  }
+  r[el.name]=el.value
+  if(el.name==='name')el.style.setProperty('--chars',el.value.length+1)
+  calculate()
+ }
+ if(el.name==='price')el.onblur=()=>clearTimeout(timer)
  if(el.tagName==='INPUT')el.onfocus=()=>el.select()
- if(el.type==='number')el.onkeydown=e=>{
+ if(el.type==='number'||el.name==='price')el.onkeydown=e=>{
   if(e.key!=='Enter'||e.isComposing)return
   e.preventDefault()
-  if(el.name==='count')el.blur()
-  else card.querySelector(el.name==='price'?'[name=size]':'[name=count]').focus()
+  const next={price:'size',size:'count',threshold:'discount'}[el.name]
+  if(next)card.querySelector('[name='+next+']').focus()
+  else el.blur()
  }
  })
- card.querySelector('.scan').onclick=()=>openScanner(i)
+ card.querySelector('.record').onclick=()=>record(i,card)
  card.querySelector('.remove').onclick=()=>{remember();if(rows.length===2)rows[i]=blank();else rows.splice(i,1);render()}
  items.append(card)
  })
  calculate()
 }
 $('#add').onclick=()=>{discardUndo();rows.push({...blank(),unit:rows.at(-1).unit});render();items.lastChild.querySelector('[name=price]').focus()}
-$('#reset').onclick=()=>{remember();rows=[blank(),blank()];render();items.querySelector('[name=price]').focus()}
+$('#reset').onclick=()=>{
+ if(!previous||rows.some(r=>r.price||r.name||r.size||r.count!=='1'||r.promo!=='none'||r.unit!=='g'))remember()
+ rows=[blank(),blank()]
+ render()
+ items.querySelector('[name=price]').focus()
+}
 render()
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
  navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('離線功能未啟用',error))
