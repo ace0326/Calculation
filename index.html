@@ -37,10 +37,11 @@ p{margin:0;color:#49665b}
 #add:hover{background:#056245}
 #items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0}
 article{border:1px solid var(--line);border-radius:20px;background:white;padding:23px;box-shadow:0 4px 12px #1e513607}
-article.best{border-color:#12956c;box-shadow:inset 0 0 0 1px #12956c}
+article.best{background:linear-gradient(145deg,#fff4cd,#fffdf5 74%);border-color:#e59a0c;box-shadow:inset 0 0 0 1.5px #e59a0c,0 4px 14px #97610917}
 .name{gap:10px;min-width:0;cursor:text}
 .letter{display:grid;place-items:center;background:#edf1ef;border-radius:10px;width:36px;height:36px;font:bold 19px Arial;flex:none}
-.best .letter{background:var(--green);color:white}
+.best .letter{background:#ffcb48;color:#462b05}
+.best .field{background:white}
 .name input{font-weight:700;font-size:18px;width:5em;padding:2px 0}
 .name input::placeholder{color:var(--ink);opacity:1}
 .name .icon{width:15px;color:#81928a}
@@ -54,11 +55,14 @@ label{min-width:0;font-size:14px;color:#52645d}
 .field input::placeholder{color:#b9c4be;font-weight:400}
 select{padding:0;height:100%;font-size:15px}
 .cost{border-top:1px dashed #d3dfd8;padding-top:18px;color:var(--muted);font-size:14px}
-.tag{display:flex;align-items:center;gap:5px;background:#e5f7ed;color:var(--green);border-radius:20px;padding:4px 10px;font-size:13px;font-weight:700}
+.tag{display:flex;align-items:center;gap:5px;background:#ffcf51;color:#462b05;border-radius:20px;padding:5px 11px;font-size:14px;font-weight:800}
+.tag:not(:empty)::before{content:"★";line-height:1}
 .tag:empty{visibility:hidden}
 .rate{color:var(--ink);margin:5px 0 3px;overflow-wrap:anywhere}
 .rate b{font:700 32px/1.4 Arial;letter-spacing:-.7px}
-.best .rate{color:var(--green)}
+.best .rate,.best .rate small{color:#994000}
+.best .rate b{font-size:36px}
+.best .cost{border-color:#dfb754}
 .rate small{font-size:15px;font-weight:500;color:var(--muted)}
 .extra{overflow-wrap:anywhere}
 #summary{background:#e5f3ea;border-radius:14px;display:flex;gap:12px;align-items:center;padding:17px 21px;color:#146749;overflow-wrap:anywhere}
@@ -139,6 +143,26 @@ dialog button{min-height:44px;font-size:14px;color:var(--green)}
 #log .removeEntry{color:#96412d}
 #notice{color:#96412d}
 @media(max-width:370px){.tools{gap:0}.list-title{font-size:15px}.tools button{padding-inline:7px}}
+#summary .trophy,#summary.result .mini,#summary.result .icon{display:none}
+#summary.result{background:linear-gradient(110deg,#064737,#086248);color:#fff;gap:14px}
+#summary.result .trophy{display:block;flex:none;width:52px;height:52px}
+#summary.result>span{width:auto;min-width:0;flex:1}
+#summary.result strong{color:#fff;font-size:20px;font-weight:800}
+#summary.result span span{color:#ffdf83;font-weight:700;font-size:16px}
+@media(max-width:860px){
+ .best .rate b{font-size:29px}
+ .mobile-tag{font-size:13px;padding:6px 10px}
+ #summary.result{gap:11px}
+ #summary.result .trophy{width:44px;height:44px}
+ #summary.result strong{margin:0 0 2px}
+ #summary.result span span{font-size:15px}
+}
+@media(max-width:370px){
+ .best .rate b{font-size:25px}
+ .mobile-tag{padding:5px 7px;font-size:12px}
+ .best .name .icon{display:none}
+ .best .name input{max-width:calc(100% - 40px)}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
@@ -181,7 +205,20 @@ dialog button{min-height:44px;font-size:14px;color:var(--green)}
  <span id="basisUnit">g</span>
 </div>
 <section id="items"></section>
-<div id="summary" role="status"><svg class="icon"><use href="#check"/></svg><span><strong></strong><span></span></span><svg class="mini" viewBox="0 0 310 155" aria-hidden="true"><use href="#groceries"/></svg></div>
+<div id="summary" role="status">
+ <svg class="icon"><use href="#check"/></svg>
+ <svg class="trophy" viewBox="0 0 56 56" aria-hidden="true">
+  <path d="M15 12H5q0 17 15 17m21-17h10q0 17-15 17" fill="none" stroke="#ffcb49" stroke-width="4" stroke-linejoin="round"/>
+  <path fill="#e69a24" d="M25 31h6v10l8 4H17l8-4z"/>
+  <path fill="#ffce4b" d="M12 7h32q0 28-16 28T12 7"/>
+  <path fill="#ffe792" d="M12 7h8q0 22 8 28Q12 35 12 7"/>
+  <path fill="#a85a0b" d="m28 12 2.4 5 5.6.8-4 4 .9 5.5-4.9-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/>
+  <rect x="11" y="5" width="34" height="4" rx="2" fill="#fff0aa"/>
+  <rect x="15" y="44" width="26" height="6" rx="2" fill="#ffcf51"/>
+ </svg>
+ <span><strong></strong><span></span></span>
+ <svg class="mini" viewBox="0 0 310 155" aria-hidden="true"><use href="#groceries"/></svg>
+</div>
 <footer>清單自動儲存在此裝置。點「記錄價格」才會加入歷史。</footer>
 </main>
 <datalist id="names"></datalist>
@@ -295,12 +332,12 @@ function calculate(){
   }
   const lowest=values[ids[0]]
   const winners=ids.filter(i=>Math.abs(values[i]/lowest-1)<1e-12)
-  const names=winners.map(i=>rows[i].name.trim()||'商品 '+letter(i)).join('、')
+  const names=winners.map(i=>rows[i].name.trim()?letter(i)+' · '+rows[i].name.trim():'商品 '+letter(i)).join('、')
   const tag=winners.length>1?'並列最划算':'最划算'
   winners.forEach(i=>tags[i]=tag)
   const saved=(1-lowest/values[ids[1]])*100
   const detail=winners.length>1?'單價相同':'單價比'+(ids.length===2?'另一款':'第二名')+'低 '+(saved<.1?'不到 0.1':saved.toFixed(1))+'%'
-  results.push({label,title:names+' '+tag,detail})
+  results.push({label,title:names+' '+tag,detail,compared:true})
  }
  Array.from(items.children).forEach((card,i)=>{
   const v=values[i], r=rows[i], u=units[r.unit].base
@@ -319,9 +356,11 @@ function calculate(){
   trend.className='trend '+(last&&v&&v!==last.value?(v<last.value?'lower':'higher'):'')
  })
  const title=$('#summary strong'), detail=$('#summary span span')
+ $('#summary').classList.toggle('result',tags.some(Boolean))
  if(results.length===2){
-  title.textContent='重量和容量分別比價'
-  detail.textContent=results.map(r=>r.label+'：'+r.title).join(' · ')
+  const compared=results.filter(r=>r.compared)
+  title.textContent=compared.length===1?compared[0].label+'：'+compared[0].title:'重量和容量分別比價'
+  detail.textContent=results.map(r=>r.label+'：'+(r.compared?(compared.length===1?r.detail:r.title+'（'+r.detail+'）'):r.title)).join(' · ')
  }else{
   title.textContent=results[0]?.title||'哪款更划算？'
   detail.textContent=results[0]?.detail||'填好兩款商品即可比價'
