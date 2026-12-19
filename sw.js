@@ -1,5 +1,5 @@
 const prefix = 'ace0326-calculation-'
-const version = prefix + 'v3'
+const version = prefix + 'v4'
 const assets = ['./index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png']
 const urls = assets.map(path => new URL(path, self.registration.scope).href)
 
