@@ -107,6 +107,23 @@ article{padding-inline:11px}.fields{gap:6px}.field{padding:0 5px;gap:2px}
 @media(max-height:500px){#summary{position:static}#summary .mini{display:none}#summary span{width:100%}}
 input[type=number]{appearance:textfield;-moz-appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.scan{color:var(--green);background:#e8f6ee;font-size:14px;min-height:44px;padding:8px;gap:4px;margin-left:6px}
+.scan .icon{width:20px;height:20px}
+@media(max-width:450px){.scan span{display:none}.scan{width:44px;flex:none}.name .icon{display:none}.name input{max-width:calc(100% - 37px)}}
+dialog{color:var(--ink);border:none;border-radius:20px;padding:20px;width:min(94%,440px);max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#102a22a6}
+dialog h2{font-size:19px;margin:0}
+dialog p{font-size:14px;margin:10px 0}
+dialog button{min-height:44px}
+dialog .fields{grid-template-columns:1fr 1.2fr;margin:14px 0}
+.sources{display:flex;gap:8px}
+.sources button{flex:1;color:var(--green);background:#e8f6ee}
+#photo{display:block;max-height:25dvh;max-width:100%;margin:0 auto 12px;border-radius:10px}
+#photo[hidden]{display:none}
+#choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#choices button{border:1px solid var(--line);color:var(--green);padding:6px 10px}
+#apply{width:100%;color:white;background:var(--green)}
+#apply:disabled,.sources button:disabled{opacity:.52}
 </style>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
@@ -144,6 +161,24 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 <div id="summary" role="status"><svg class="icon"><use href="#check"/></svg><span><strong></strong><span></span></span><svg class="mini" viewBox="0 0 310 155" aria-hidden="true"><use href="#groceries"/></svg></div>
 <footer>多件裝請填整組總價，淨含量填單件的份量。</footer>
 </main>
+<dialog id="scanner" aria-labelledby="scanTitle">
+ <div class="row"><h2 id="scanTitle"></h2><button id="closeScan">取消</button></div>
+ <p>請靠近拍攝單一價籤，讓價格和淨含量清楚入鏡。照片只在本機處理。</p>
+ <canvas id="photo" hidden></canvas>
+ <div class="sources"><button id="take">拍照</button><button id="pick">從相簿選取</button></div>
+ <input type="file" hidden id="camera" accept="image/*" capture="environment">
+ <input type="file" hidden id="album" accept="image/*">
+ <p id="progress" role="status"></p>
+ <form id="review" hidden>
+  <div id="choices"></div>
+  <div class="fields">
+   <label>總價（元）<span class="field">¥<input id="scanPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="請填寫"></span></label>
+   <div><label for="scanSize">單件淨含量</label><div class="field"><input id="scanSize" type="number" inputmode="decimal" min="0" step="any" placeholder="請填寫"><select id="scanUnit" aria-label="淨含量單位"><option>g</option><option>kg</option><option>ml</option><option>L</option></select></div></div>
+  </div>
+  <button id="apply">確認填入</button>
+ </form>
+</dialog>
+<script src="./scan.js"></script>
 <script>
 const $=s=>document.querySelector(s), items=$('#items')
 const units={g:{base:'g',factor:1},kg:{base:'g',factor:1000},ml:{base:'ml',factor:1},L:{base:'ml',factor:1000}}
@@ -218,7 +253,9 @@ function render(){
  rows.forEach((r,i)=>{
  const card=document.createElement('article'),id=letter(i)
  card.innerHTML=`<div class="row"><label class="name"><span class="letter">${id}</span><input name="name" aria-label="商品 ${id} 名稱" placeholder="商品 ${id}" maxlength="24"><svg class="icon"><use href="#pencil"/></svg></label>
- <span class="tag mobile-tag"></span><button class="remove" aria-label="刪除商品 ${id}"><svg class="icon"><use href="#trash"/></svg></button></div>
+ <span class="tag mobile-tag"></span>
+ <button class="scan" aria-label="拍照辨識商品 ${id}" title="拍照辨識"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg><span>拍照辨識</span></button>
+ <button class="remove" aria-label="刪除商品 ${id}"><svg class="icon"><use href="#trash"/></svg></button></div>
  <div class="fields">
  <label>總價（元）<span class="field">¥<input type="number" min="0" step="any" inputmode="decimal" autocomplete="off" enterkeyhint="next" name="price" placeholder="0.00"></span></label>
  <div><label for="size${id}">單件淨含量</label><div class="field"><input id="size${id}" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" enterkeyhint="next" name="size" placeholder="0"><select name="unit" aria-label="商品 ${id} 單位">${Object.keys(units).map(u=>"<option>"+u+"</option>").join("")}</select></div></div>
@@ -237,7 +274,8 @@ function render(){
   else card.querySelector(el.name==='price'?'[name=size]':'[name=count]').focus()
  }
  })
- card.querySelector('button').onclick=()=>{remember();if(rows.length===2)rows[i]=blank();else rows.splice(i,1);render()}
+ card.querySelector('.scan').onclick=()=>openScanner(i)
+ card.querySelector('.remove').onclick=()=>{remember();if(rows.length===2)rows[i]=blank();else rows.splice(i,1);render()}
  items.append(card)
  })
  calculate()
