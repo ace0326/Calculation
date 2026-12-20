@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087654">
+<meta name="theme-color" content="#915967">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -10,10 +10,10 @@
 <title>比價小助手 · 超市單價計算機</title>
 <style>
 *{box-sizing:border-box}
-:root{--green:#087654;--ink:#182f29;--muted:#64756f;--line:#dce5df}
-body{margin:0;background:#f6f8f5;color:var(--ink);font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif}
+:root{--rose:#915967;--ink:#413237;--muted:#715d60;--line:#e6d7cf}
+body{margin:0;background:#f7f1e9;color:var(--ink);font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif}
 main,nav{width:min(952px,92%);margin:auto}
-header{background:white;border-bottom:1px solid var(--line)}
+header{background:#fffaf5;border-bottom:1px solid var(--line)}
 nav,.row,button,.brand,.field,.name{display:flex;align-items:center}
 nav,.row{justify-content:space-between}
 nav{height:72px}
@@ -23,49 +23,50 @@ svg{display:block;flex:none}
 button,input,select{font:inherit;color:inherit;border:0;background:none;min-width:0}
 button,select{cursor:pointer}
 button{justify-content:center;gap:7px;font-weight:600;padding:10px 14px;border-radius:10px}
-button:hover{background:#e5eee9}
+button:hover{background:#f2e3df}
 button:active{transform:translateY(1px)}
-:focus-visible{outline:3px solid #62c4a7;outline-offset:2px}
+:focus-visible{outline:3px solid #a66c7b;outline-offset:2px}
 #reset,.remove{color:var(--muted);font-weight:500;font-size:14px}
 #reset{padding-right:8px;order:1}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#def3e7;border-radius:22px;padding:35px 40px;margin:30px 0 26px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#f0dcd8;border-radius:22px;padding:35px 40px;margin:30px 0 26px}
 h1{font-size:36px;line-height:1.35;letter-spacing:1px;margin:0 0 9px}
-p{margin:0;color:#49665b}
+p{margin:0;color:#664d53}
 .art{position:absolute;right:3%;height:100%;top:0;z-index:-1}
 .list-title{font-size:17px;font-weight:700}
-#add{background:var(--green);color:white;padding:11px 19px}
-#add:hover{background:#056245}
+#add{background:var(--rose);color:white;padding:11px 19px}
+#add:hover{background:#734351}
 #items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0}
-article{border:1px solid var(--line);border-radius:20px;background:white;padding:23px;box-shadow:0 4px 12px #1e513607}
-article.best{background:linear-gradient(145deg,#fff4cd,#fffdf5 74%);border-color:#e59a0c;box-shadow:inset 0 0 0 1.5px #e59a0c,0 4px 14px #97610917}
+article{border:1px solid var(--line);border-radius:20px;background:#fffaf7;padding:23px;box-shadow:0 4px 12px #75403f0a}
+article.best{background:linear-gradient(145deg,#f5dadd,#fff5ee 74%);border-color:#ac6779;box-shadow:inset 0 0 0 1.5px #ac6779,0 4px 14px #8943531c}
 .name{gap:10px;min-width:0;cursor:text}
-.letter{display:grid;place-items:center;background:#edf1ef;border-radius:10px;width:36px;height:36px;font:bold 19px Arial;flex:none}
-.best .letter{background:#ffcb48;color:#462b05}
-.best .field{background:white}
+.letter{display:grid;place-items:center;background:#efe3dc;border-radius:10px;width:36px;height:36px;font:bold 19px Arial;flex:none}
+.best .letter{background:#925567;color:#fff9f2}
+.best .field{background:#fffdf9}
+.best .offers select{background:#eed5d6}
 .name input{font-weight:700;font-size:18px;width:5em;padding:2px 0}
 .name input::placeholder{color:var(--ink);opacity:1}
-.name .icon{width:15px;color:#81928a}
+.name .icon{width:15px;color:#9b7c80}
 .remove{padding:8px; margin-right:-6px}
-.remove:hover{background:#fff1ed;color:#b64328}
+.remove:hover{background:#f6dfe0;color:#923d50}
 .fields{display:grid;grid-template-columns:1.15fr 1.1fr .88fr;gap:12px;margin:23px 0}
-label{min-width:0;font-size:14px;color:#52645d}
-.field{border:1px solid #d7e0db;border-radius:10px;margin-top:7px;height:48px;padding:0 11px;gap:5px;color:var(--muted)}
-.field:focus-within{border-color:#139c71;box-shadow:0 0 0 3px #139c7119}
+label{min-width:0;font-size:14px;color:#684e54}
+.field{border:1px solid #dcc7c2;border-radius:10px;margin-top:7px;height:48px;padding:0 11px;gap:5px;color:var(--muted)}
+.field:focus-within{border-color:#a76678;box-shadow:0 0 0 3px #a7667826}
 .field input{outline:0;width:100%;font:600 19px Arial;color:var(--ink);padding:0}
-.field input::placeholder{color:#b9c4be;font-weight:400}
+.field input::placeholder{color:#806969;font-weight:400}
 select{padding:0;height:100%;font-size:15px}
-.cost{border-top:1px dashed #d3dfd8;padding-top:18px;color:var(--muted);font-size:14px}
-.tag{display:flex;align-items:center;gap:5px;background:#ffcf51;color:#462b05;border-radius:20px;padding:5px 11px;font-size:14px;font-weight:800}
+.cost{border-top:1px dashed #dbc7c2;padding-top:18px;color:var(--muted);font-size:14px}
+.tag{display:flex;align-items:center;gap:5px;background:#8d4d60;color:#fff9f2;border-radius:20px;padding:5px 11px;font-size:14px;font-weight:800}
 .tag:not(:empty)::before{content:"★";line-height:1}
 .tag:empty{visibility:hidden}
 .rate{color:var(--ink);margin:5px 0 3px;overflow-wrap:anywhere}
 .rate b{font:700 32px/1.4 Arial;letter-spacing:-.7px}
-.best .rate,.best .rate small{color:#994000}
+.best .rate,.best .rate small{color:#85384e}
 .best .rate b{font-size:36px}
-.best .cost{border-color:#dfb754}
+.best .cost{border-color:#c5909c}
 .rate small{font-size:15px;font-weight:500;color:var(--muted)}
 .extra{overflow-wrap:anywhere}
-#summary{background:#e5f3ea;border-radius:14px;display:flex;gap:12px;align-items:center;padding:17px 21px;color:#146749;overflow-wrap:anywhere}
+#summary{background:#f0dcd8;border-radius:14px;display:flex;gap:12px;align-items:center;padding:17px 21px;color:#714a53;overflow-wrap:anywhere}
 #summary .icon{width:23px;height:23px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin:20px 0 36px}
 #summary .mini,.mobile-tag,[hidden]{display:none}
@@ -78,9 +79,9 @@ nav{height:56px}.brand{font-size:18px;gap:8px}.brand svg{width:31px}
 #reset,#undo{min-height:44px;padding:0 6px}
 main{display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 .hero,.cost .row,#summary .icon{display:none}
-#summary{order:-1;position:sticky;top:0;z-index:2;min-height:78px;margin:12px 0;padding:12px 14px;background:#d9f3e5;overflow:hidden;font-size:14px}
+#summary{order:-1;position:sticky;top:0;z-index:2;min-height:78px;margin:12px 0;padding:12px 14px;background:#efdbd7;overflow:hidden;font-size:14px}
 #summary span{width:calc(100% - 108px)}
-#summary strong{display:block;font-size:19px;line-height:1.3;margin:0 0 4px;color:#07573e}
+#summary strong{display:block;font-size:19px;line-height:1.3;margin:0 0 4px;color:#603d46}
 #summary .mini{display:block;position:absolute;width:140px;right:-12px;bottom:3px}
 #add{font-size:15px;min-height:44px;padding:0 14px;gap:5px}
 #add{min-height:48px}
@@ -93,7 +94,7 @@ article{padding:10px 15px 13px;border-radius:16px}
 .mobile-tag:empty{display:none}
 .remove{height:44px;width:44px;margin-right:-10px}
 .fields{grid-template-columns:1.15fr 1.1fr .88fr;margin:5px 0 13px;gap:9px}
-.field{padding:0 8px;height:47px;gap:3px;margin-top:5px;background:#fafbf9}
+.field{padding:0 8px;height:47px;gap:3px;margin-top:5px;background:#fcf8f4}
 .field:focus-within{background:white}
 .field input{font-size:18px;scroll-margin-block:110px}
 select{font-size:16px;min-width:42px}
@@ -114,35 +115,35 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .name input:not(:focus){width:clamp(6em,calc(var(--chars,3) * 1em + 2em),100%)}
 .tools{display:flex;gap:6px;align-items:center}
 .rate small{white-space:nowrap}
-.tools button,.record,#history{color:var(--green);font-size:14px;min-height:42px;padding:6px 9px}
+.tools button,.record,#history{color:var(--rose);font-size:14px;min-height:42px;padding:6px 9px}
 .offers{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
-.offers select{color:var(--green);background:#eef6f1;border-radius:9px;padding:0 6px;height:40px;font-weight:600}
+.offers select{color:#774755;background:#f3e6e4;border-radius:9px;padding:0 6px;height:40px;font-weight:600}
 .fields{margin-bottom:9px}
 .cost{margin-top:9px}
-.deal{color:var(--green);font-size:14px;margin-top:7px}
+.deal{color:var(--rose);font-size:14px;margin-top:7px}
 .deal:empty,.trend:empty{display:none}
 .limits{display:flex;gap:10px;margin-top:9px}
 .limits[hidden]{display:none}
-.trend{font-size:14px;color:#435d52;margin-top:8px;background:#f3f6f3;padding:8px;border-radius:8px}
-.trend.lower{color:var(--green);background:#e9f8ee}
-.trend.higher{color:#984512;background:#fff3df}
-dialog{width:min(440px,94%);max-height:85dvh;border:0;border-radius:18px;color:var(--ink);padding:18px;overscroll-behavior:contain}
-dialog::backdrop{background:#112f2666}
+.trend{font-size:14px;color:#664a52;margin-top:8px;background:#f5ede7;padding:8px;border-radius:8px}
+.trend.lower{color:var(--rose);background:#f6e4e6}
+.trend.higher{color:#7d4c31;background:#f6e8d6}
+dialog{background:#fffaf7;width:min(440px,94%);max-height:85dvh;border:0;border-radius:18px;color:var(--ink);padding:18px;overscroll-behavior:contain}
+dialog::backdrop{background:#42273170}
 dialog h2{font-size:19px;margin:0}
 dialog p,#notice{font-size:14px;margin:10px 0}
-dialog button{min-height:44px;font-size:14px;color:var(--green)}
-#savePurchase{width:100%;background:var(--green);color:white;margin-top:16px}
+dialog button{min-height:44px;font-size:14px;color:var(--rose)}
+#savePurchase{width:100%;background:var(--rose);color:white;margin-top:16px}
 #log section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;overflow-wrap:anywhere}
 #log small{color:var(--muted)}
-#log .removeEntry{color:#96412d}
-#notice{color:#96412d}
+#log .removeEntry{color:#903c4b}
+#notice{color:#903c4b}
 @media(max-width:370px){.tools{gap:0}.list-title{font-size:15px}.tools button{padding-inline:7px}}
 #summary .trophy,#summary.result .mini,#summary.result .icon{display:none}
-#summary.result{background:linear-gradient(110deg,#064737,#086248);color:#fff;gap:14px}
+#summary.result{background:linear-gradient(110deg,#744555,#925d69);color:#fff;gap:14px}
 #summary.result .trophy{display:block;flex:none;width:52px;height:52px}
 #summary.result>span{width:auto;min-width:0;flex:1}
 #summary.result strong{color:#fff;font-size:20px;font-weight:800}
-#summary.result span span{color:#ffdf83;font-weight:700;font-size:16px}
+#summary.result span span{color:#ffe7d3;font-weight:700;font-size:16px}
 @media(max-width:860px){
  .best .rate b{font-size:29px}
  .mobile-tag{font-size:13px;padding:6px 10px}
@@ -160,9 +161,9 @@ dialog button{min-height:44px;font-size:14px;color:var(--green)}
 @media(min-width:861px){
  #summary{position:sticky;top:0;z-index:2;margin-top:16px}
 }
-#jump{flex:none;color:#153b2d;background:#ffda77;padding:8px 11px;border-radius:12px;font-size:14px;font-weight:700}
+#jump{flex:none;color:#693b48;background:#f6dfd0;padding:8px 11px;border-radius:12px;font-size:14px;font-weight:700}
 #jump::after{content:"";position:absolute;inset:0;border-radius:14px}
-#jump:active{transform:none;background:#ffd058}
+#jump:active{transform:none;background:#edcabc}
 #jump svg{width:16px;height:16px}
 #summary.result strong,#summary.result span span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:auto}
 #summary.result strong{margin-right:0}
@@ -176,7 +177,7 @@ dialog button{min-height:44px;font-size:14px;color:var(--green)}
 }
 @media(prefers-reduced-motion:no-preference){
  article.located{animation:locate 1.2s ease-out}
- @keyframes locate{from{box-shadow:0 0 0 5px #efb43099,inset 0 0 0 2px #e59a0c}}
+ @keyframes locate{from{box-shadow:0 0 0 5px #d198a399,inset 0 0 0 2px #ac6779}}
 }
 </style>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -185,7 +186,7 @@ dialog button{min-height:44px;font-size:14px;color:var(--green)}
 <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12l3 3 6-6"/></symbol>
 </svg>
 <header><nav>
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#087654"/><path d="M9 13h18l1 15H8z" fill="white"/><path d="M14 15v-4a4 4 0 0 1 8 0v4M14 20l3 3 5-5" stroke="#83dfad" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>比價小助手</div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#915967"/><path d="M9 13h18l1 15H8z" fill="white"/><path d="M14 15v-4a4 4 0 0 1 8 0v4M14 20l3 3 5-5" stroke="#bc7b89" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>比價小助手</div>
 <button id="reset"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>清空重填</button>
 <button id="undo" hidden>復原</button>
 </nav></header>
@@ -194,19 +195,19 @@ dialog button{min-height:44px;font-size:14px;color:var(--green)}
 <h1>哪款更划算？</h1><p>輸入總價、單位和件數，看看哪款單價最低。</p>
 <svg class="art" viewBox="0 0 310 155" aria-hidden="true">
 <g id="groceries">
-<circle cx="159" cy="111" r="105" fill="#c5ebd6"/>
-<ellipse cx="161" cy="139" rx="113" ry="8" fill="#addbc2"/>
+<circle cx="159" cy="111" r="105" fill="#e7c8c6"/>
+<ellipse cx="161" cy="139" rx="113" ry="8" fill="#cfaaa9"/>
 <g fill="#fff"><path id="star" d="M33 49q0 12 11 12-11 0-11 12 0-12-11-12 11 0 11-12"/><use href="#star" x="217" y="-29"/><use href="#star" x="246" y="43"/></g>
-<g transform="rotate(-24 100 75)"><rect x="85" y="6" width="35" height="99" rx="18" fill="#eea446"/><rect x="85" y="6" width="28" height="96" rx="14" fill="#ffca69"/><path d="M88 31l17-7M87 48l18-7M87 65l18-7" stroke="#ffe8ae" stroke-width="6" stroke-linecap="round"/></g>
-<g transform="rotate(12 185 70)"><path d="M166 40l8-20h31l8 20v56h-47" fill="#fffdf4"/><path d="M202 40l3-20 8 20v56h-11" fill="#a4cde6"/><path fill="#6da8d5" d="M174 15h31v8h-31zM166 45h36v34h-36z"/><path d="M184 51q-15 20 0 20t0-20" fill="white"/></g>
-<path d="M208 89Q183 32 221 50q21-33 26 2 34 0-11 39" fill="#48a967"/><path d="M214 87l23-39" stroke="#bce184" stroke-width="4"/>
-<circle cx="134" cy="65" r="25" fill="#fa7855"/><path d="M134 43q-1-24 23-18-4 17-23 18" fill="#17885d"/>
-<path d="M76 78h162l-14 53q-1 7-10 7H99q-8 0-10-7" fill="#119367"/>
-<path d="M76 78h139l-12 53q-1 7-10 7H99q-8 0-10-7" fill="#2cb780"/>
-<path d="M72 79h169" stroke="#087654" stroke-width="14" stroke-linecap="round"/>
-<path d="M107 99l4 22m20-22 2 22m22-22-1 22m25-22-3 22" stroke="#bcebd1" stroke-width="9" stroke-linecap="round"/>
-<path d="M143 79l42-47" stroke="#165345" stroke-width="10" stroke-linecap="round"/><circle cx="143" cy="79" r="3" fill="white"/>
-<g transform="rotate(15 230 102)"><path d="M210 87l18-16 20 16v37h-38z" fill="#ffda70"/><circle cx="228" cy="83" r="3" fill="#926d30"/><path d="M222 113l13-16" stroke="#815c23" stroke-width="3" stroke-linecap="round"/><g fill="#815c23"><circle cx="223" cy="99" r="3"/><circle cx="234" cy="111" r="3"/></g></g>
+<g transform="rotate(-24 100 75)"><rect x="85" y="6" width="35" height="99" rx="18" fill="#bd8967"/><rect x="85" y="6" width="28" height="96" rx="14" fill="#e5b68e"/><path d="M88 31l17-7M87 48l18-7M87 65l18-7" stroke="#fae4c4" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="rotate(12 185 70)"><path d="M166 40l8-20h31l8 20v56h-47" fill="#fff8f0"/><path d="M202 40l3-20 8 20v56h-11" fill="#c8b6b2"/><path fill="#a28b96" d="M174 15h31v8h-31zM166 45h36v34h-36z"/><path d="M184 51q-15 20 0 20t0-20" fill="white"/></g>
+<path d="M208 89Q183 32 221 50q21-33 26 2 34 0-11 39" fill="#869686"/><path d="M214 87l23-39" stroke="#cfdbbb" stroke-width="4"/>
+<circle cx="134" cy="65" r="25" fill="#cc7c77"/><path d="M134 43q-1-24 23-18-4 17-23 18" fill="#778273"/>
+<path d="M76 78h162l-14 53q-1 7-10 7H99q-8 0-10-7" fill="#994f63"/>
+<path d="M76 78h139l-12 53q-1 7-10 7H99q-8 0-10-7" fill="#c5818f"/>
+<path d="M72 79h169" stroke="#915967" stroke-width="14" stroke-linecap="round"/>
+<path d="M107 99l4 22m20-22 2 22m22-22-1 22m25-22-3 22" stroke="#f7d9d6" stroke-width="9" stroke-linecap="round"/>
+<path d="M143 79l42-47" stroke="#644452" stroke-width="10" stroke-linecap="round"/><circle cx="143" cy="79" r="3" fill="white"/>
+<g transform="rotate(15 230 102)"><path d="M210 87l18-16 20 16v37h-38z" fill="#f2d1ac"/><circle cx="228" cy="83" r="3" fill="#996b57"/><path d="M222 113l13-16" stroke="#774c45" stroke-width="3" stroke-linecap="round"/><g fill="#774c45"><circle cx="223" cy="99" r="3"/><circle cx="234" cy="111" r="3"/></g></g>
 </g></svg></section>
 <div class="row">
 <span class="list-title">比價清單</span>
@@ -216,13 +217,13 @@ dialog button{min-height:44px;font-size:14px;color:var(--green)}
 <div id="summary">
  <svg class="icon"><use href="#check"/></svg>
  <svg class="trophy" viewBox="0 0 56 56" aria-hidden="true">
-  <path d="M15 12H5q0 17 15 17m21-17h10q0 17-15 17" fill="none" stroke="#ffcb49" stroke-width="4" stroke-linejoin="round"/>
-  <path fill="#e69a24" d="M25 31h6v10l8 4H17l8-4z"/>
-  <path fill="#ffce4b" d="M12 7h32q0 28-16 28T12 7"/>
-  <path fill="#ffe792" d="M12 7h8q0 22 8 28Q12 35 12 7"/>
-  <path fill="#a85a0b" d="m28 12 2.4 5 5.6.8-4 4 .9 5.5-4.9-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/>
-  <rect x="11" y="5" width="34" height="4" rx="2" fill="#fff0aa"/>
-  <rect x="15" y="44" width="26" height="6" rx="2" fill="#ffcf51"/>
+  <path d="M15 12H5q0 17 15 17m21-17h10q0 17-15 17" fill="none" stroke="#e9bb97" stroke-width="4" stroke-linejoin="round"/>
+  <path fill="#c58a72" d="M25 31h6v10l8 4H17l8-4z"/>
+  <path fill="#edc199" d="M12 7h32q0 28-16 28T12 7"/>
+  <path fill="#f9dab4" d="M12 7h8q0 22 8 28Q12 35 12 7"/>
+  <path fill="#914e49" d="m28 12 2.4 5 5.6.8-4 4 .9 5.5-4.9-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/>
+  <rect x="11" y="5" width="34" height="4" rx="2" fill="#ffead1"/>
+  <rect x="15" y="44" width="26" height="6" rx="2" fill="#edc199"/>
  </svg>
  <span role="status"><strong></strong><span></span></span>
  <button id="jump" hidden type="button" aria-controls="items"></button>
